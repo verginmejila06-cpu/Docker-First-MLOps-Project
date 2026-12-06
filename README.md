@@ -1,75 +1,92 @@
-# Docker First Project – MLOps
+# Docker First MLOps Project
 
 ## Project Overview
-This project demonstrates how to containerize and run a Python application using Docker. It is part of the Module 6 – MLOps learning journey.
+This project demonstrates how to build and deploy a Python Flask web application inside a Docker container.
 
-## Objectives
-- Understand Docker and containerization.
-- Create a Python application.
-- Write a Dockerfile.
-- Build a custom Docker image.
-- Run a Python application inside a Docker container.
-- Verify Docker images and containers.
+It is developed as part of Module 6 – MLOps.
 
 ## Technologies Used
 - Python 3.13
+- Flask
 - Docker
 - Docker Desktop
-- Visual Studio Code
-- Windows PowerShell
+- REST API
+- Docker Health Check
 
-## Project Structure
+## Project Features
+- Flask web application
+- Docker containerization
+- Browser-based application access
+- Health monitoring API
+- Automatic Docker health checks
 
-```text
-Docker_First_Project/
-│
-├── app.py
-├── Dockerfile
-└── README.md
+## Application Endpoints
+
+### Home Page
+URL: `http://localhost:5000/`
+
+Displays the MLOps project welcome page.
+
+### Health Check API
+URL: `http://localhost:5000/health`
+
+Returns JSON:
+
+```json
+{
+  "status": "healthy",
+  "application": "MLOps Flask App"
+}
 ```
 
-## Application
-The `app.py` file contains a simple Python program that displays messages when executed inside a Docker container.
+## Docker Instructions
 
-## Dockerfile
-The Dockerfile defines the environment required to run the application.
-
-```dockerfile
-FROM python:3.13-slim
-WORKDIR /app
-COPY app.py .
-CMD ["python", "app.py"]
+### Build Docker Image
+```bash
+docker build -t my-first-mlops-app:v4 .
 ```
 
-## Build Docker Image
-
-```powershell
-docker build -t my-first-mlops-app .
+### Run Docker Container
+```bash
+docker run -d -p 5000:5000 --name mlops-flask-app my-first-mlops-app:v4
 ```
 
-## Run Docker Container
-
-```powershell
-docker run my-first-mlops-app
+### Check Running Containers
+```bash
+docker ps
 ```
 
-## Expected Output
-
-```text
-Hello from my first Docker container!
-This is my Module 6 MLOps experiment.
-Docker is running my Python application.
+### Check Container Logs
+```bash
+docker logs mlops-flask-app
 ```
 
-## Verification Commands
-
-```powershell
-docker images
-docker ps -a
+### Stop Container
+```bash
+docker stop mlops-flask-app
 ```
 
-## Result
-Successfully created a custom Docker image and executed a Python application inside a Docker container.
+### Remove Container
+```bash
+docker rm mlops-flask-app
+```
+
+## Docker Health Monitoring
+
+The Dockerfile includes a HEALTHCHECK instruction.
+
+Docker automatically checks the Flask `/health` endpoint every 30 seconds.
+
+A healthy container displays:
+
+`Up (healthy)`
+
+## Project Outcome
+
+Successfully developed and deployed a Dockerized Flask application with a working health-check API and Docker health monitoring.
 
 ## Author
-MLOps – Module 6 Project
+Vergin Mejila
+
+## Module
+FutureAI Internship – Module 6: MLOps
